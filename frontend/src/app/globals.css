@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-dark: #000000;
+  --panel-bg: #0A0A0A;
+  --panel-border: #222222;
+  --panel-border-hover: #333333;
+  
+  --primary: #FFFFFF;
+  --accent: #0070F3;
+  --danger: #FF0000;
+  
+  --text-main: #EDEDED;
+  --text-muted: #888888;
+  
+  --font-main: 'Inter', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Linear/Vercel style panels */
+.saas-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease;
+}
+
+.saas-panel:hover {
+  border-color: var(--panel-border-hover);
+}
+
+.heading-bold {
+  color: var(--primary);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.heading-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  letter-spacing: -0.05em;
+}
+
+/* Scrollbar hiding for clean UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
