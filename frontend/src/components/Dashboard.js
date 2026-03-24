@@ -64,7 +64,7 @@ export default function Dashboard() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
       
       {/* High-Impact Metrics */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px' }}>
         <div className="saas-panel" style={{ padding: '24px' }}>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Cohort Size</p>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '8px' }}>
@@ -83,6 +83,13 @@ export default function Dashboard() {
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Base Attendance</p>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '8px' }}>
             <h3 className="heading-mono" style={{ fontSize: '2.5rem', fontWeight: 400, color: '#fff' }}>{data.summary.average_attendance}%</h3>
+          </div>
+        </div>
+        <div className="saas-panel" style={{ padding: '24px' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Model Predictability</p>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '8px' }}>
+            <h3 className="heading-mono" style={{ fontSize: '2.5rem', fontWeight: 400, color: '#fff' }}>{data.predictive_metrics ? data.predictive_metrics.r2_score : 0}%</h3>
+            <span style={{ color: 'var(--accent)', fontSize: '0.85rem' }}>R²</span>
           </div>
         </div>
       </div>
@@ -180,6 +187,32 @@ export default function Dashboard() {
           </div>
         </div>
 
+      </div>
+
+      {/* Chart 5: Predictive Modeling Regression Line/Scatter */}
+      <div className="saas-panel" style={{ padding: '32px', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ marginBottom: '32px' }}>
+          <h3 className="heading-bold" style={{ fontSize: '1rem', color: '#fff' }}>Multi-Variate GPA Prediction</h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '4px' }}>Scikit-Learn Linear Regression: Actual GPA metrics mapped against algorithmic predictions.</p>
+        </div>
+        <div style={{ flex: 1, minHeight: '350px', width: '100%', marginLeft: '-15px' }}>
+          {data.predictions_sample && data.predictions_sample.length > 0 ? (
+            <ResponsiveContainer width="100%" height={350}>
+              <ComposedChart data={data.predictions_sample} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#222" vertical={false} />
+                <XAxis dataKey="id" stroke="#444" tick={false} axisLine={false} tickLine={false} />
+                <YAxis stroke="#444" domain={[0, 10]} tick={{fill: '#888', fontSize: 12}} axisLine={false} tickLine={false} />
+                <RechartsTooltip content={<CustomTooltip />} cursor={{ fill: '#111' }} />
+                <Scatter name="Predicted GPA" dataKey="Predicted" fill="#0070F3" fillOpacity={0.8} />
+                <Line type="monotone" name="Actual GPA" dataKey="Actual" stroke="#FFFFFF" strokeWidth={2} dot={false} activeDot={false} opacity={0.6} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          ) : (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#888' }}>
+              <p>Initializing Predictive Matrix... (Awaiting Data)</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
